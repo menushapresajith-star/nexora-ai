@@ -1,1 +1,141 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d1b"><title>NEXORA AI</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css"></head><body><aside id="sidebar"><h2><b>N</b> NEXORA AI</h2><small>WORKSPACE</small><nav><button data-view="home">⌂ Overview</button><button data-view="chat">✧ AI Chat</button><button data-view="image">▧ Image Studio</button><button data-view="video">▶ Video Studio</button><button data-view="coding">⌘ Coding Studio</button><button data-view="research">⌕ Research</button></nav><p class="status">● Prototype mode<br><small>AI engine not connected</small></p></aside><main><header><button id="menu">☰</button><span>Workspace / <b id="crumb">Overview</b></span><label>● Prototype</label></header><section id="home" class="view active"><small class="eyebrow">✦ INTELLIGENCE, CONNECTED</small><h1>One workspace.<br><span>Infinite possibilities.</span></h1><p>Think, create, build and explore with your AI workspace.</p><button class="primary" data-open="chat">Start a conversation ↗</button><h2>What would you like to do?</h2><div class="grid"><button data-open="chat"><i>✧</i><b>AI Chat</b><small>Ask questions and explore ideas</small></button><button data-open="image"><i>✦</i><b>Image Studio</b><small>Plan creative visuals · Coming soon</small></button><button data-open="coding"><i>⌘</i><b>Coding Studio</b><small>Plan apps and understand code</small></button><button data-open="research"><i>⌕</i><b>AI Research</b><small>Organize research topics</small></button><button data-open="video"><i>▶</i><b>Video Studio</b><small>Plan video concepts · Coming soon</small></button><button data-open="chat"><i>文</i><b>Sinhala + English</b><small>Work across both languages</small></button></div><p class="notice">ⓘ This is an interface prototype. Chat replies are sample demonstrations; no live AI engine is connected.</p></section><section id="chat" class="view"><small class="eyebrow">YOUR AI WORKSPACE</small><h1>AI <span>Chat</span></h1><p>Explore ideas in Sinhala or English.</p><div class="panel"><div id="messages"> <p><b>NEXORA AI</b><br>Welcome! I'm the prototype assistant. Send a message to try the interface.</p></div><form id="chatForm"><textarea id="chatInput" placeholder="Ask NEXORA anything..."></textarea><button class="primary">↑ Send</button></form><small>Prototype responses only · No live AI connection</small></div></section><section id="image" class="view"><h1>Image <span>Studio</span></h1><p>Prepare a prompt for a future image-generation connection.</p><div class="panel"><textarea id="imageText" placeholder="Describe your image idea..."></textarea><button class="primary" onclick="showResult('imageText','imageResult')">Prepare prompt</button><p id="imageResult"></p></div></section><section id="video" class="view"><h1>Video <span>Studio</span></h1><p>Plan your next video concept.</p><div class="panel"><textarea id="videoText" placeholder="Describe your video idea..."></textarea><button class="primary" onclick="showResult('videoText','videoResult')">Create concept outline</button><p id="videoResult"></p></div></section><section id="coding" class="view"><h1>Coding <span>Studio</span></h1><p>Organize your software project idea.</p><div class="panel"><textarea id="codeText" placeholder="What do you want to build?"></textarea><button class="primary" onclick="showResult('codeText','codeResult')">Make project checklist</button><p id="codeResult"></p></div></section><section id="research" class="view"><h1>AI <span>Research</span></h1><p>Turn a topic into a structured research outline.</p><div class="panel"><textarea id="researchText" placeholder="Enter a research topic..."></textarea><button class="primary" onclick="showResult('researchText','researchResult')">Create research outline</button><p id="researchResult"></p></div></section><footer>© 2026 NEXORA AI · One workspace. Infinite possibilities.</footer></main><script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b1c"><title>NEXORA AI — Automation Dashboard</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#"><span class="brand-mark">N</span><span><b>NEXORA AI</b><small>AI SaaS PLATFORM</small></span></a>
+  <nav class="side-nav">
+    <button class="nav-item active" data-page="Dashboard"><span>▦</span>Dashboard</button>
+    <button class="nav-item" data-page="AI Workspace"><span>✧</span>AI Workspace <i>›</i></button>
+    <button class="nav-item" data-page="Automations"><span>♧</span>Automations <i>›</i></button>
+    <button class="nav-item" data-page="Data & Analytics"><span>▤</span>Data &amp; Analytics <i>›</i></button>
+    <button class="nav-item" data-page="Leads & CRM"><span>♙</span>Leads &amp; CRM <i>›</i></button>
+    <button class="nav-item" data-page="Integrations"><span>⛓</span>Integrations</button>
+    <button class="nav-item" data-page="Templates"><span>▧</span>Templates</button>
+    <button class="nav-item" data-page="Billing & Plans"><span>▣</span>Billing &amp; Plans</button>
+    <button class="nav-item" data-page="Settings"><span>⚙</span>Settings</button>
+    <button class="nav-item" data-page="Support Center"><span>ⓘ</span>Support Center</button>
+  </nav>
+  <div class="upgrade-side">
+    <div class="cube">▱</div><b>Upgrade to Pro</b>
+    <p>Unlock powerful features and AI automations.</p>
+    <button class="purple-btn small" data-action="upgrade">Upgrade Now</button>
+  </div>
+  <div class="sidebar-foot">NEXORA AI <span>v1.0 prototype</span></div>
+</aside>
+
+<main class="main-area">
+<header class="topbar">
+  <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+  <div class="search-wrap"><span>⌕</span><input id="globalSearch" placeholder="Search anything..."><kbd>⌘ K</kbd></div>
+  <div class="top-actions">
+    <button class="icon-btn" title="Notifications" id="notifications">♧<em></em></button>
+    <button class="icon-btn" title="Toggle theme" id="themeToggle">☾</button>
+    <button class="profile" id="profileBtn"><span class="avatar">AM</span><span><b>Alex Morgan</b><small>Admin</small></span><span class="chevron">⌄</span></button>
+  </div>
+</header>
+
+<div class="content">
+<section class="hero-grid">
+  <div class="hero-card">
+    <div class="hero-copy">
+      <span class="tiny-label">✦ YOUR AI COMMAND CENTER</span>
+      <h1>The Future is Automated<br>with <span>AI</span></h1>
+      <p>Build, automate and scale your business<br class="desktop-only"> using the power of AI.</p>
+      <button class="purple-btn" data-action="create">✦ &nbsp;Create New Automation</button>
+    </div>
+    <div class="brain-art" aria-label="Glowing AI brain illustration">
+      <div class="brain-halo"></div><div class="brain-core">✧</div>
+      <svg viewBox="0 0 300 220" role="img" aria-hidden="true">
+        <defs><radialGradient id="brainGlow"><stop stop-color="#c5a5ff" stop-opacity=".95"/><stop offset=".5" stop-color="#7d43ff" stop-opacity=".65"/><stop offset="1" stop-color="#2b16a8" stop-opacity="0"/></radialGradient><filter id="blur"><feGaussianBlur stdDeviation="8"/></filter></defs>
+        <ellipse cx="150" cy="107" rx="100" ry="78" fill="url(#brainGlow)" filter="url(#blur)"/>
+        <g fill="none" stroke="#a78bff" stroke-width="1.5" opacity=".95">
+          <path d="M150 39 C119 17 77 42 82 78 C50 91 67 143 100 145 C107 180 143 177 150 158"/>
+          <path d="M150 39 C181 17 223 42 218 78 C250 91 233 143 200 145 C193 180 157 177 150 158"/>
+          <path d="M150 39V158 M83 78L150 95L218 78 M68 116L117 111L150 130L183 111L232 116 M100 145L132 139L150 158L168 139L200 145"/>
+          <path d="M112 48L119 84L97 105L117 111L110 137 M188 48L181 84L203 105L183 111L190 137 M82 78L112 48 M218 78L188 48"/>
+        </g>
+        <g fill="#e3d7ff"><circle cx="150" cy="39" r="3"/><circle cx="82" cy="78" r="3"/><circle cx="218" cy="78" r="3"/><circle cx="68" cy="116" r="3"/><circle cx="232" cy="116" r="3"/><circle cx="100" cy="145" r="3"/><circle cx="200" cy="145" r="3"/><circle cx="150" cy="158" r="3"/><circle cx="119" cy="84" r="2.5"/><circle cx="181" cy="84" r="2.5"/></g>
+      </svg>
+      <div class="brain-platform"></div>
+    </div>
+  </div>
+  <div class="assistant-card">
+    <div class="assistant-head"><div class="bot-icon">✧</div><div><b>AI Assistant</b><small><span class="online-dot"></span> Online</small></div><button class="dots">⋮</button></div>
+    <p class="assistant-greeting">Hi Alex!<br>How can I help you today?</p>
+    <div class="assistant-actions">
+      <button data-action="generate">✧ Generate Content</button><button data-action="analyze">▥ Analyze Data</button>
+      <button data-action="create">♧ Create Automation</button><button data-action="insights">⌕ Find Insights</button>
+    </div>
+  </div>
+</section>
+
+<section class="stats-grid">
+  <article class="stat-card"><div><small>Automations</small><span class="stat-icon violet">ϟ</span></div><strong>142</strong><p class="positive">↗ 12% vs last month</p></article>
+  <article class="stat-card"><div><small>Leads Generated</small><span class="stat-icon cyan">♟</span></div><strong>2,458</strong><p class="positive">↗ 18% vs last month</p></article>
+  <article class="stat-card"><div><small>Tasks Completed</small><span class="stat-icon purple">◉</span></div><strong>8,642</strong><p class="positive">↗ 24% vs last month</p></article>
+  <article class="stat-card"><div><small>Revenue Impact</small><span class="stat-icon pink">$</span></div><strong>$40,980</strong><p class="positive">↗ 42% vs last month</p></article>
+</section>
+
+<section class="middle-grid">
+  <div class="panel performance">
+    <div class="panel-heading"><div><b>Automation Performance</b><small>Success rate over time</small></div><select id="chartRange"><option>This Month</option><option>Last 7 Days</option><option>Last 90 Days</option></select></div>
+    <div class="chart-legend"><span>Success Rate</span><b>94.6%</b></div>
+    <div class="line-chart">
+      <div class="y-labels"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+      <svg viewBox="0 0 520 170" preserveAspectRatio="none">
+        <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#914cff" stop-opacity=".35"/><stop offset="1" stop-color="#914cff" stop-opacity="0"/></linearGradient></defs>
+        <g class="grid-lines"><path d="M0 15H520M0 50H520M0 85H520M0 120H520M0 155H520"/></g>
+        <path class="chart-area" d="M0 139 L43 126 L86 132 L129 104 L172 112 L215 82 L258 91 L301 63 L344 72 L387 44 L430 54 L473 24 L520 17 L520 160 L0 160Z"/>
+        <path class="chart-line" d="M0 139 L43 126 L86 132 L129 104 L172 112 L215 82 L258 91 L301 63 L344 72 L387 44 L430 54 L473 24 L520 17"/>
+        <g class="chart-points"><circle cx="0" cy="139" r="3"/><circle cx="129" cy="104" r="3"/><circle cx="258" cy="91" r="3"/><circle cx="387" cy="44" r="3"/><circle cx="520" cy="17" r="3"/></g>
+      </svg>
+      <div class="x-labels"><span>May 1</span><span>May 8</span><span>May 15</span><span>May 22</span><span>May 31</span></div>
+    </div>
+  </div>
+
+  <div class="panel activity">
+    <div class="panel-heading"><div><b>AI Activity Overview</b><small>Tasks by category</small></div><button class="dots">⋮</button></div>
+    <div class="donut-wrap"><div class="donut"><div><small>Total</small><b>12,749</b></div></div>
+      <div class="legend"><span><i class="l1"></i>Content Generation <b>35%</b></span><span><i class="l2"></i>Lead Processing <b>25%</b></span><span><i class="l3"></i>Email Automation <b>20%</b></span><span><i class="l4"></i>Data Analysis <b>10%</b></span><span><i class="l5"></i>Other Tasks <b>10%</b></span></div>
+    </div>
+  </div>
+
+  <div class="panel system">
+    <div class="panel-heading"><b>System Status</b><span class="all-good">● All systems operational</span></div>
+    <div class="status-list"><div><span>AI Engine</span><b>Operational <i></i></b></div><div><span>Data Processing</span><b>Operational <i></i></b></div><div><span>Integrations</span><b>Operational <i></i></b></div><div><span>Automation Engine</span><b>Operational <i></i></b></div><div><span>API Services</span><b>Operational <i></i></b></div></div>
+    <div class="recent-head"><b>Recent Automations</b><a href="#" data-page-link="Automations">View All ›</a></div>
+    <div class="recent-list"><div><span>✦</span><p><b>Lead Nurture Flow</b><small>Just now</small></p><em>Active</em></div><div><span>✉</span><p><b>Welcome Email Series</b><small>2 min ago</small></p><em>Active</em></div><div><span>▤</span><p><b>Content Generation</b><small>5 min ago</small></p><em>Active</em></div><div><span>♧</span><p><b>Appointment Flow</b><small>12 min ago</small></p><em>Active</em></div><div><span>▧</span><p><b>CRM Data Sync</b><small>18 min ago</small></p><em>Active</em></div></div>
+  </div>
+</section>
+
+<section class="modules-section">
+  <div class="section-heading"><div><b>Automation Modules</b><small>Powerful tools to grow your business</small></div><a href="#" data-page-link="Templates">View All Modules ›</a></div>
+  <div class="modules-grid">
+    <article class="module-card"><div class="module-icon purple-bg">✎</div><b>AI Content Generator</b><p>Generate high-quality content using AI.</p><button data-action="generate">Use Module</button></article>
+    <article class="module-card"><div class="module-icon blue-bg">♟</div><b>Smart Lead Scoring</b><p>Score and prioritize leads using AI algorithms.</p><button data-action="lead">Use Module</button></article>
+    <article class="module-card"><div class="module-icon pink-bg">✉</div><b>Email Automator</b><p>Create &amp; send personalized email automations.</p><button data-action="email">Use Module</button></article>
+    <article class="module-card"><div class="module-icon green-bg">▥</div><b>Data Analyzer</b><p>Analyze data and extract actionable insights.</p><button data-action="analyze">Use Module</button></article>
+  </div>
+</section>
+
+<section class="plans-row">
+  <div class="plan-switch panel"><b>Choose Your Plan</b><div class="billing-toggle"><button class="selected" data-billing="monthly">Monthly</button><button data-billing="yearly">Yearly</button></div><small>Save up to 20% with yearly billing</small></div>
+  <article class="price-card"><small>Starter</small><h3 data-month="$29" data-year="$23">$29<small>/month</small></h3><p>Billed monthly</p><ul><li>1,000 AI Credits</li><li>10 Automations</li><li>Basic Integrations</li></ul><button data-action="plan-starter">Get Started</button></article>
+  <article class="price-card featured"><span class="popular">Most Popular</span><small>Pro</small><h3 data-month="$79" data-year="$63">$79<small>/month</small></h3><p>Billed monthly</p><ul><li>10,000 AI Credits</li><li>Unlimited Automations</li><li>Advanced Integrations</li><li>Priority Support</li></ul><button class="purple-btn" data-action="plan-pro">Get Started</button></article>
+  <article class="price-card"><small>Business</small><h3 data-month="$199" data-year="$159">$199<small>/month</small></h3><p>Billed monthly</p><ul><li>50,000 AI Credits</li><li>Unlimited Everything</li><li>Custom Integrations</li><li>Dedicated Support</li></ul><button data-action="plan-business">Get Started</button></article>
+  <div class="scale-card"><div><b>Scale Your Business<br>with AI Automation</b><p>Join thousands of businesses already using AI to automate and grow faster.</p><button class="purple-btn" data-action="upgrade">Upgrade Your Plan</button></div><div class="stack-art">▱<span>▱</span><i>✧</i></div></div>
+</section>
+<footer>© 2026 NEXORA AI. All rights reserved. <span>Privacy&nbsp;&nbsp; Terms&nbsp;&nbsp; Help Center</span></footer>
+</div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="modal"><div class="modal"><button class="modal-close" id="closeModal">×</button><div class="modal-symbol">✧</div><h2 id="modalTitle">NEXORA AI</h2><p id="modalText">This feature is part of the NEXORA AI prototype.</p><label id="modalLabel">Name</label><input id="modalInput" placeholder="Enter a name..."><div class="modal-actions"><button id="cancelModal">Cancel</button><button class="purple-btn" id="confirmModal">Continue</button></div></div></div>
+<script src="app.js"></script>
+</body></html>
