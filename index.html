@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d18" />
+  <title>NEXORA AI — Your AI Workspace</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="NEXORA AI home">
+        <span class="brand-mark">N</span><span>NEXORA <b>AI</b></span>
+      </a>
+      <button class="new-chat" id="newChat">＋ <span>New conversation</span></button>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-mode="Brain"><span>✧</span> AI Brain</button>
+        <button class="nav-item" data-mode="Create"><span>✦</span> Create</button>
+        <button class="nav-item" data-mode="Build"><span>⌘</span> Build</button>
+        <button class="nav-item" data-mode="Research"><span>⌕</span> Research</button>
+        <button class="nav-item" data-mode="Agents"><span>◈</span> Agents</button>
+        <button class="nav-item" data-mode="Verify"><span>✓</span> Verify</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status"><span class="status-dot"></span><span>Prototype mode</span></div>
+        <div class="profile"><div class="avatar">N</div><div><b>Guest workspace</b><small>Local demo</small></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="crumb">Workspace <span>/</span> <b id="modeName">AI Brain</b></div>
+        <div class="top-actions"><span class="prototype-pill">● Prototype</span><button class="upgrade" id="aboutBtn">About</button></div>
+      </header>
+
+      <section class="welcome" id="welcome">
+        <div class="eyebrow"><span class="spark">✦</span> INTELLIGENCE, CONNECTED</div>
+        <h1>One workspace.<br/><span>Infinite possibilities.</span></h1>
+        <p>Think, create, build and explore with your AI workspace.</p>
+        <div class="quick-grid">
+          <button class="quick-card" data-prompt="Help me plan and solve a complex idea."><span class="quick-icon violet">✧</span><b>Think smarter</b><small>Plan ideas and solve problems</small><i>↗</i></button>
+          <button class="quick-card" data-mode="Create" data-prompt="Help me create a content concept."><span class="quick-icon pink">✦</span><b>Create anything</b><small>Explore creative concepts</small><i>↗</i></button>
+          <button class="quick-card" data-mode="Build" data-prompt="Help me plan a website or app."><span class="quick-icon blue">⌘</span><b>Build products</b><small>Plan apps and websites</small><i>↗</i></button>
+          <button class="quick-card" data-mode="Research" data-prompt="Help me research a topic and identify reliable sources."><span class="quick-icon green">⌕</span><b>Discover more</b><small>Structure a research task</small><i>↗</i></button>
+        </div>
+      </section>
+
+      <section class="conversation" id="conversation" aria-live="polite"></section>
+
+      <section class="composer-wrap">
+        <div class="composer">
+          <textarea id="promptInput" rows="1" placeholder="Ask NEXORA anything..."></textarea>
+          <div class="composer-tools"><span class="hint">AI workspace · Demo responses</span><button id="sendBtn" class="send" aria-label="Send message">↑</button></div>
+        </div>
+        <p class="disclaimer">NEXORA AI prototype · Responses are demo examples, not live AI output.</p>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
